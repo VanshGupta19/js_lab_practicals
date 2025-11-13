@@ -1,0 +1,104 @@
+/* Simple and clean theme */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f7f9fb;
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #333;
+}
+
+/* Container styling */
+.container {
+  background-color: #ffffff;
+  color: #222;
+  width: 90%;
+  max-width: 450px;
+  padding: 35px 25px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+}
+
+/* Heading */
+.container h1 {
+  color: #1e3a8a;
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 25px;
+}
+
+/* Input Group */
+.input-group {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  color: #555;
+  font-weight: 500;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  font-size: 1rem;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+input[type="text"]:focus {
+  border-color: #2563eb; /* blue */
+  box-shadow: 0 0 4px rgba(37, 99, 235, 0.2);
+}
+
+/* Button Styling */
+button {
+  background-color: #2563eb;
+  color: #fff;
+  padding: 10px 24px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+button:hover {
+  background-color: #1d4ed8;
+}
+
+/* Results box */
+#results {
+  margin-top: 25px;
+  padding: 15px;
+  background-color: #f1f5f9;
+  border-radius: 8px;
+  border: 1px solid #dbe2ef;
+  text-align: left;
+}
+
+#results p {
+  margin: 10px 0;
+  font-size: 1rem;
+  color: #333;
+}
+
+#results span {
+  font-weight: bold;
+  color: #2563eb;
+}
+
+/* Hidden by default */
+.hidden {
+  display: none;
+}

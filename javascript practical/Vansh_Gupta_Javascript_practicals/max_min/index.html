@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find Maximum and Minimum</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Find Maximum and Minimum</h1>
+
+    <div class="input-group">
+      <label for="numberInput">Enter numbers (comma-separated):</label>
+      <input type="text" id="numberInput" placeholder="e.g., 10, 25, 7, 3, 18" />
+    </div>
+
+    <button onclick="findMinMax()">Find Values</button>
+
+    <div id="results" class="hidden">
+      <p><strong>Array:</strong> <span id="arrayDisplay"></span></p>
+      <p><strong>Maximum Value:</strong> <span id="maxDisplay"></span></p>
+      <p><strong>Minimum Value:</strong> <span id="minDisplay"></span></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

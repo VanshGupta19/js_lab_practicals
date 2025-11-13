@@ -1,0 +1,100 @@
+/* -------- GLOBAL -------- */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body{
+  background:#fafafa;
+  color:#222;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:40px 0;
+}
+
+/* -------- NAVBAR -------- */
+nav{
+  width:80%;
+  max-width:900px;
+  background:white;
+  padding:14px;
+  border-radius:10px;
+  display:flex;
+  justify-content:center;
+  gap:40px;
+  font-size:16px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.08);
+  margin-bottom:50px;
+}
+
+nav a{
+  text-decoration:none;
+  color:#222;
+  font-weight:600;
+  padding:6px 12px;
+  border-radius:6px;
+  transition:.2s;
+}
+
+nav a:hover{
+  background:#e7fffa;
+  color:#00997a;
+}
+
+/* -------- HEADINGS -------- */
+h1{
+  font-weight:700;
+  font-size:30px;
+  margin-bottom:10px;
+}
+
+p{
+  opacity:.8;
+  margin-bottom:25px;
+  text-align:center;
+  max-width:650px;
+}
+
+/* -------- Fake News box -------- */
+textarea{
+  width:80%;
+  max-width:650px;
+  border-radius:12px;
+  padding:16px;
+  border:2px solid #e3e3e3;
+  font-size:16px;
+  outline:none;
+  transition:.2s;
+}
+
+textarea:focus{
+  border-color:#00997a;
+}
+
+/* -------- BUTTON -------- */
+button{
+  margin-top:18px;
+  padding:12px 40px;
+  background:#00997a;
+  border:none;
+  border-radius:8px;
+  color:white;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.2s;
+}
+
+button:hover{
+  background:#007c64;
+}
+
+/* -------- RESULT -------- */
+#result{
+  margin-top:25px;
+  font-size:26px;
+  font-weight:700;
+}

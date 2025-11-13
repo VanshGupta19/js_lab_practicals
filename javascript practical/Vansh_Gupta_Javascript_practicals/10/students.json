@@ -1,0 +1,57 @@
+[
+  {
+    "id": "016",
+    "name": "Zunaid Ansari",
+    "major": "Computer Science",
+    "grade": "B"
+  },
+  {
+    "id": "058",
+    "name": "Harsha Kurrhi",
+    "major": "Computer Science",
+    "grade": "B+"
+  },
+  {
+    "PRN": "166",
+    "name": "Vansh Gupta",
+    "major": "Computer Science",
+    "grade": "A"
+  },
+  {
+    "id": "167",
+    "name": "Vansh Akarte",
+    "major": "Computer Science",
+    "grade": "A"
+  },
+  {
+    "id": "169",
+    "name": "Vismayaa Rajan",
+    "major": "Computer Science",
+    "grade": "B"
+  },
+  {
+    "id": "174",
+    "name": "Yesh Raheja",
+    "major": "Computer Science",
+    "grade": "A+"
+  },
+  {
+    "id": "176",
+    "name": "Yuvi Chaudhary",
+    "major": "Computer Science",
+    "grade": "C+"
+  },
+   {
+    "id": "199",
+    "name": "Ishan Jain",
+    "major": "Computer Science",
+    "grade": "B+"
+  },
+  {
+    "id": "201",
+    "name": "Vaibhav Dhosewan",
+    "major": "Computer Science",
+    "grade": "A"
+  }
+ 
+]

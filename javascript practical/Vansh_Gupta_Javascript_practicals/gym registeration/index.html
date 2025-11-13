@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gym Admission Form</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Gym Admission Form</h1>
+    <form id="gymForm" onsubmit="return validateForm(event)">
+      <div class="form-group">
+        <label for="name">Name:</label>
+        <input type="text" id="name" onfocus="highlight(this)" onblur="removeHighlight(this)">
+      </div>
+
+      <div class="form-group">
+        <label>Sex:</label>
+        <div class="radio-group">
+          <label><input type="radio" name="sex" value="Male"> Male</label>
+          <label><input type="radio" name="sex" value="Female"> Female</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="eyeColor">Eye Color:</label>
+        <select id="eyeColor" onfocus="highlight(this)" onblur="removeHighlight(this)">
+          <option value="">Select</option>
+          <option value="Brown">Brown</option>
+          <option value="Blue">Blue</option>
+          <option value="Green">Green</option>
+          <option value="Gray">Gray</option>
+          <option value="Black">Black</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Check all that apply:</label>
+        <div class="checkbox-group">
+          <label><input type="checkbox" id="tall"> Over 6 feet tall</label>
+          <label><input type="checkbox" id="heavy"> Over 200 pounds</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="athletic">Describe your athletic ability:</label>
+        <textarea id="athletic" rows="3" onfocus="highlight(this)" onblur="removeHighlight(this)"></textarea>
+      </div>
+
+      <button type="submit">Enter my information</button>
+    </form>
+
+    <p id="message"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

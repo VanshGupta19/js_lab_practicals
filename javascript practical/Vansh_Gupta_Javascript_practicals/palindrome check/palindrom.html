@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Palindrome Checker</title>
+    <link rel="stylesheet" href="palindrom.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Number Palindrome Checker</h1>
+
+        <input type="number" id="numberInput" placeholder="Enter a number">
+        <button onclick="checkPalindrome()">Check Palindrome</button>
+
+        <p id="result"></p>
+    </div>
+
+    <script>
+        // Function to reverse a number
+        function reverseNumber(num) {
+            let reversed = 0;
+            let original = Math.abs(num);
+            
+            while (original > 0) {
+                reversed = reversed * 10 + (original % 10);
+                original = Math.floor(original / 10);
+            }
+            
+            return num < 0 ? -reversed : reversed;
+        }
+
+        // Function to check if a number is palindrome
+        function isPalindrome(num) {
+            return num === reverseNumber(num);
+        }
+
+        // Main function triggered by button click
+        function checkPalindrome() {
+            const input = document.getElementById('numberInput');
+            const result = document.getElementById('result');
+            const number = parseInt(input.value);
+
+            if (isNaN(number)) {
+                result.textContent = 'Please enter a valid number.';
+                result.style.backgroundColor = '#f8d7da';
+                result.style.color = '#721c24';
+                return;
+            }
+
+            const reversed = reverseNumber(number);
+            const palindrome = isPalindrome(number);
+
+            result.innerHTML = `
+                <b>Original:</b> ${number}<br>
+                <b>Reversed:</b> ${reversed}<br>
+                <b>Is Palindrome:</b> ${palindrome ? 'Yes' : 'No'}
+            `;
+            result.style.backgroundColor = '#f3f0ff';
+            result.style.color = '#333';
+        }
+    </script>
+</body>
+</html>

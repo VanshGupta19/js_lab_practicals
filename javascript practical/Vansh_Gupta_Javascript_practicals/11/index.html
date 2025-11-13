@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class Scheduler & Countdown</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        
+        <div class="current-time-container">
+            <h3>Current Time (IST)</h3>
+            <div id="current-time-display">
+                Loading...
+            </div>
+        </div>
+
+        <div class="countdown-container">
+            <h2 id="countdown-title">Time Until Next Class</h2>
+            <div id="main-countdown">
+                <div class="countdown-segment">
+                    <span id="countdown-days">0</span>
+                    Days
+                </div>
+                <div class="countdown-segment">
+                    <span id="countdown-hours">0</span>
+                    Hours
+                </div>
+                <div class="countdown-segment">
+                    <span id="countdown-minutes">0</span>
+                    Minutes
+                </div>
+                <div class="countdown-segment">
+                    <span id="countdown-seconds">0</span>
+                    Seconds
+                </div>
+            </div>
+        </div>
+
+        <div class="schedule-container">
+            <h2>Friday's Schedule (Nov 7, 2025)</h2>
+            <ul class="class-schedule" id="class-schedule-list">
+                </ul>
+        </div>
+
+    </div>
+
+    <div id="alert-modal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="modal-close-btn" id="modal-close-btn">&times;</span>
+            <h2 id="modal-title">Class Starting!</h2>
+            <p id="modal-message">Your class is beginning now.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

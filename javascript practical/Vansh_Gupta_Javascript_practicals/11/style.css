@@ -1,0 +1,199 @@
+/* General Page Styling */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    margin: 0;
+    padding: 40px;
+    color: #333;
+    background-image: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+}
+
+/* Main Layout Container */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    overflow: hidden; /* To contain the header's top corners */
+}
+
+/* Current Time Display */
+.current-time-container {
+    background-color: #f9f9f9;
+    padding: 15px 30px;
+    border-bottom: 1px solid #eee;
+    text-align: center;
+}
+.current-time-container h3 {
+    margin: 0 0 5px 0;
+    color: #555;
+    font-size: 0.9em;
+    text-transform: uppercase;
+}
+#current-time-display {
+    font-size: 1.2em;
+    font-weight: 600;
+    color: #007bff;
+}
+
+/* Main Countdown Timer */
+.countdown-container {
+    padding: 30px;
+    text-align: center;
+    background-image: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+    color: #ffffff;
+}
+.countdown-container h2 {
+    margin: 0 0 20px 0;
+    font-size: 1.5em;
+    opacity: 0.9;
+}
+#main-countdown {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+.countdown-segment {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px 20px;
+    border-radius: 8px;
+    min-width: 80px;
+}
+.countdown-segment span {
+    font-size: 2.5em;
+    font-weight: 700;
+}
+
+/* Class Schedule List */
+.schedule-container {
+    padding: 30px;
+}
+.schedule-container h2 {
+    margin: 0 0 20px 0;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 10px;
+}
+.class-schedule {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 15px;
+}
+.class-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #fff;
+    transition: all 0.3s ease;
+}
+.class-details {
+    flex: 1;
+}
+.class-details h3 {
+    margin: 0 0 5px 0;
+    color: #333;
+}
+.class-details p {
+    margin: 0;
+    color: #555;
+    font-size: 0.9em;
+}
+.class-status-badge {
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-weight: 600;
+    font-size: 0.85em;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+/* Class Item States */
+.class-item.upcoming {
+    border-left: 5px solid #007bff; /* Blue */
+}
+.class-item.upcoming .class-status-badge {
+    background-color: #007bff;
+}
+
+.class-item.active {
+    border-left: 5px solid #28a745; /* Green */
+    background-color: #f0fff4;
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.1);
+}
+.class-item.active .class-status-badge {
+    background-color: #28a745;
+}
+
+.class-item.finished {
+    border-left: 5px solid #6c757d; /* Gray */
+    opacity: 0.6;
+    background-color: #f9f9f9;
+}
+.class-item.finished .class-status-badge {
+    background-color: #6c757d;
+}
+
+/* Alert Modal */
+.modal-overlay {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.3s ease;
+}
+.modal-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+    animation: slideIn 0.3s ease-out;
+}
+.modal-close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    color: #aaa;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.modal-close-btn:hover {
+    color: #333;
+}
+#modal-title {
+    margin: 0 0 10px 0;
+    color: #6a11cb;
+}
+#modal-message {
+    margin: 0;
+    font-size: 1.1em;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes slideIn {
+    from { top: 40%; opacity: 0; }
+    to { top: 50%; opacity: 1; }
+}

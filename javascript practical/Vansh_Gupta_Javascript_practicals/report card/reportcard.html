@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade Calculator</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-r from-blue-100 via-purple-100 to-pink-100 flex items-center justify-center p-6">
+
+  <div class="bg-white shadow-2xl rounded-2xl p-8 w-full max-w-md transition-all hover:scale-[1.01]">
+    <h1 class="text-4xl font-bold text-center text-gray-800 mb-2">Grade Calculator</h1>
+    <p class="text-center text-gray-500 mb-8">Enter your marks for each subject below</p>
+
+    <!-- Input Fields -->
+    <div class="space-y-6">
+      <div>
+        <label for="compiler" class="block text-sm font-medium text-gray-700 mb-1">Compiler Construction</label>
+        <input id="compiler" type="number" min="0" max="100"
+          class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+          placeholder="Enter marks (0 - 100)">
+      </div>
+
+      <div>
+        <label for="network" class="block text-sm font-medium text-gray-700 mb-1">Computer Networks</label>
+        <input id="network" type="number" min="0" max="100"
+          class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+          placeholder="Enter marks (0 - 100)">
+      </div>
+
+      <div>
+        <label for="compression" class="block text-sm font-medium text-gray-700 mb-1">Data Compression</label>
+        <input id="compression" type="number" min="0" max="100"
+          class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+          placeholder="Enter marks (0 - 100)">
+      </div>
+    </div>
+
+    <!-- Button -->
+    <button id="calculateBtn"
+      class="w-full mt-8 bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-semibold py-3 rounded-xl shadow-lg transition-all duration-300 transform hover:scale-105">
+      Calculate Grade
+    </button>
+
+    <!-- Result -->
+    <div id="result"
+      class="mt-8 text-center bg-green-50 text-green-700 p-6 rounded-lg border border-green-200 opacity-0 transform translate-y-4 transition-all duration-500 hidden">
+    </div>
+
+    <!-- Error -->
+    <div id="error"
+      class="mt-4 text-center bg-red-100 text-red-700 p-4 rounded-lg border border-red-300 opacity-0 transform translate-y-4 transition-all duration-500 hidden">
+    </div>
+  </div>
+
+  <script>
+    const compilerInput = document.getElementById('compiler');
+    const networkInput = document.getElementById('network');
+    const compressionInput = document.getElementById('compression');
+    const calculateBtn = document.getElementById('calculateBtn');
+    const resultDiv = document.getElementById('result');
+    const errorDiv = document.getElementById('error');
+
+    function getGrade(average) {
+      if (average >= 95) return 'O';
+      if (average >= 85) return 'A+';
+      if (average >= 75) return 'A';
+      if (average >= 65) return 'B';
+      if (average >= 55) return 'C';
+      if (average >= 45) return 'D';
+      return 'F';
+    }
+
+    function showMessage(element, message, isError = false) {
+      element.innerHTML = message;
+      element.classList.remove('hidden', 'opacity-0', 'translate-y-4');
+      element.classList.add('opacity-100', 'translate-y-0');
+
+      if (isError) {
+        resultDiv.classList.add('hidden', 'opacity-0', 'translate-y-4');
+      } else {
+        errorDiv.classList.add('hidden', 'opacity-0', 'translate-y-4');
+      }
+    }
+
+    calculateBtn.addEventListener('click', () => {
+      const compiler = parseFloat(compilerInput.value);
+      const network = parseFloat(networkInput.value);
+      const compression = parseFloat(compressionInput.value);
+
+      if (
+        isNaN(compiler) || isNaN(network) || isNaN(compression) ||
+        compiler < 0 || compiler > 100 ||
+        network < 0 || network > 100 ||
+        compression < 0 || compression > 100
+      ) {
+        showMessage(errorDiv, "Please enter valid marks (0 - 100) for all subjects.", true);
+        return;
+      }
+
+      const total = compiler + network + compression;
+      const average = total / 3;
+      const grade = getGrade(average);
+
+      const message = `
+        <div class="space-y-3">
+          <p class="text-xl font-semibold">Your Results</p>
+          <p class="text-lg">Average Marks: <span class="font-bold">${average.toFixed(2)}%</span></p>
+          <p class="text-lg">Final Grade: <span class="font-extrabold text-2xl text-green-700">${grade}</span></p>
+        </div>
+      `;
+      showMessage(resultDiv, message);
+    });
+  </script>
+</body>
+</html>

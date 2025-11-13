@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Theme Switcher using localStorage</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Define some colors as CSS variables for easier theming */
+      --light-bg-start: #e0f2f7; /* Light Blue */
+      --light-bg-end: #f5e0ff;   /* Light Purple */
+      --light-text-color: #333;
+      --light-container-bg: rgba(255, 255, 255, 0.8);
+      --light-container-shadow: rgba(0, 0, 0, 0.1);
+      --light-border-color: rgba(0, 0, 0, 0.05);
+
+      --dark-bg-start: #2c3e50;  /* Dark Blue */
+      --dark-bg-end: #4b2c50;    /* Dark Purple */
+      --dark-text-color: #f0f0f0;
+      --dark-container-bg: rgba(20, 20, 30, 0.6);
+      --dark-container-shadow: rgba(0, 0, 0, 0.4);
+      --dark-border-color: rgba(255, 255, 255, 0.1);
+
+      --button-bg: #6a5acd; /* Royal Purple */
+      --button-hover-bg: #483d8b; /* Darker Purple */
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      transition: background-color 0.8s ease, color 0.8s ease; /* Smoother transition */
+      
+      /* Default (light) theme background */
+      background: linear-gradient(45deg, var(--light-bg-start), var(--light-bg-end));
+      background-size: 400% 400%; /* For animation */
+      animation: gradientShift 15s ease infinite; /* Animated gradient */
+      color: var(--light-text-color);
+    }
+
+    body.dark {
+      background: linear-gradient(45deg, var(--dark-bg-start), var(--dark-bg-end));
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      color: var(--dark-text-color);
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      background: var(--light-container-bg);
+      backdrop-filter: blur(15px); /* Frosted glass effect */
+      border: 1px solid var(--light-border-color);
+      border-radius: 20px; /* More rounded corners */
+      box-shadow: 0 8px 30px var(--light-container-shadow); /* More prominent shadow */
+      text-align: center;
+      padding: 30px;
+      width: 320px;
+      transition: background 0.8s ease, border-color 0.8s ease, box-shadow 0.8s ease;
+    }
+    
+    body.dark .container {
+      background: var(--dark-container-bg);
+      border: 1px solid var(--dark-border-color);
+      box-shadow: 0 8px 30px var(--dark-container-shadow);
+    }
+
+    h2 {
+      font-size: 2.2em; /* Larger title */
+      margin-bottom: 15px;
+      font-weight: 600;
+      color: inherit; /* Ensure title color changes with theme */
+    }
+
+    p {
+      font-size: 1.1em;
+      line-height: 1.6;
+      margin-bottom: 25px;
+      color: inherit;
+    }
+
+    button {
+      background-color: var(--button-bg);
+      color: white;
+      border: none;
+      padding: 12px 25px; /* Larger padding */
+      border-radius: 8px; /* Slightly more rounded button */
+      font-size: 1.1em;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* Button shadow */
+      transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+      font-weight: 600;
+    }
+    button:hover {
+      background-color: var(--button-hover-bg);
+      transform: translateY(-2px); /* Lift effect */
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+    button:active {
+      transform: translateY(0); /* Press effect */
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    #message {
+      margin-top: 20px;
+      font-size: 1em;
+      font-weight: 600;
+      display: flex; /* To align icon and text */
+      align-items: center;
+      justify-content: center;
+      gap: 8px; /* Space between icon and text */
+    }
+
+  
+    #message .icon {
+      font-size: 1.3em;
+      line-height: 1;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2>Theme Switcher</h2>
+    <p>Click the button to toggle between a vibrant Light mode and a rich Dark mode.</p>
+    <button onclick="toggleTheme()">Toggle Theme</button>
+    <p id="message"></p>
+  </div>
+
+  <script>
+    // Get saved theme from localStorage, or default to 'light'
+    const currentTheme = localStorage.getItem('theme') || 'light';
+    applyTheme(currentTheme);
+
+    // Display last action (from sessionStorage) as a one-time message
+    const lastAction = sessionStorage.getItem('lastAction');
+    if (lastAction) {
+      const themeInAction = lastAction.includes('dark') ? 'dark' : 'light';
+      const icon = themeInAction === 'dark' ? '🌙' : '☀️';
+      document.getElementById('message').innerHTML = `<span class="icon">${icon}</span> ${lastAction}`;
+      sessionStorage.removeItem('lastAction'); 
+    }
+
+
+    function toggleTheme() {
+      const newTheme = document.body.className === 'dark' ? 'light' : 'dark';
+      
+      applyTheme(newTheme);
+      localStorage.setItem('theme', newTheme);
+      sessionStorage.setItem('lastAction', 'Theme changed to ' + newTheme); 
+    }
+
+    function applyTheme(theme) {
+      document.body.className = theme;
+      
+      const messageEl = document.getElementById('message');
+      
+      if (!sessionStorage.getItem('lastAction')) {
+         const icon = theme === 'dark' ? '🌙' : '☀️';
+         messageEl.innerHTML = `<span class="icon">${icon}</span> Current Theme: ${theme.charAt(0).toUpperCase() + theme.slice(1)}`;
+      }
+    }
+  </script>
+</body>
+</html>
